@@ -161,6 +161,12 @@ export interface RouteRequest {
   /** Also avoid danger zones (Area A). Defaults to true on the server when omitted. */
   avoidDangerZones?: boolean;
   /**
+   * The direction the driver is moving at the origin, degrees clockwise from north. Sent on a
+   * reroute while driving, so the engine starts the route in that direction instead of
+   * snapping the origin to the opposite carriageway and opening with a U-turn.
+   */
+  originHeadingDegrees?: number;
+  /**
    * Also return the plain provider route WITHOUT zone avoidance, for comparison. The server
    * only fills `RoutePlan.unavoidedRoute` when avoidance actually changed the route.
    */
